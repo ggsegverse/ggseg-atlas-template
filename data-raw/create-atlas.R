@@ -6,7 +6,6 @@
 library(ggseg.extra)
 library(dplyr)
 
-future::plan(future::sequential)
 progressr::handlers("cli")
 progressr::handlers(global = TRUE)
 
@@ -174,23 +173,34 @@ progressr::handlers(global = TRUE)
 # )
 
 # =============================================================================
-# SMOOTH AND SIMPLIFY (optional)
+# SMOOTH AND SIMPLIFY
 # =============================================================================
-# The pipelines return raw, unsmoothed polygons. Tidying them is a separate
-# post-processing step in two parts: atlas_simplify() drops vertices and
-# atlas_smooth() rounds off what is left, so you can tune either without
-# re-running the pipeline.
-# `exclude = context_pattern` keeps the backdrop behind the structures crisp.
-# Pass context_pattern without calling it: each atlas type spells its backdrop
-# differently, and a literal pattern that matches nothing is simplified away
-# silently.
-# atlas_polish() does both steps in one call, in the order they belong in.
+# The pipelines return raw, unsmoothed polygons. Skipping this step ships an
+# atlas several times over its vertex budget, so it is a step with a tunable
+# `keep`, not one to leave out.
+#
+# atlas_polish() simplifies and rounds in one call, and owns the order the two
+# belong in. The context silhouette and the structures want different budgets,
+# so each gets its own call: loose on the backdrop, tight on the structures.
+#
+# Pass context_pattern without calling it. Each atlas type spells its backdrop
+# differently -- `lh_cortex`/`rh_cortex`, `cortex`, `cortex_`, `cerebellum` --
+# and a literal that matches nothing is simplified away in silence.
+#
+# `keep` is a dial, not a guarantee: simplification will not take a ring below
+# the vertices that hold its shape, so an atlas of many small rings lands above
+# what was asked. Ask for what you want, then check what you got with
+# count_vertices().
 
+# ATLASNAME <- ATLASNAME |>
+#   atlas_polish(keep = 0.4, pattern = context_pattern) |>
+#   atlas_polish(keep = 0.1, exclude = context_pattern)
+
+# Use the separate steps when a build needs to interleave them differently.
+#
 # ATLASNAME <- ATLASNAME |>
 #   atlas_simplify(keep = 0.2, exclude = context_pattern) |>
 #   atlas_smooth(exclude = context_pattern)
-#
-# ATLASNAME <- atlas_polish(ATLASNAME, keep = 0.2, exclude = context_pattern)
 
 # =============================================================================
 # CLEAN UP REGION NAMES (optional)
