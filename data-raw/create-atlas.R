@@ -217,7 +217,7 @@ progressr::handlers(global = TRUE)
 # plot(ATLASNAME)
 #
 # if (interactive()) {
-#   ggseg3d::ggseg3d(atlas = ATLASNAME)
+#   ggseg3d::ggseg3d(atlas = ATLASNAME, hemisphere = "left")
 # }
 
 # =============================================================================
