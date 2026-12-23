@@ -82,14 +82,15 @@ progressr::handlers(global = TRUE)
 # Uncomment this section for parcellations available via neuromaps.
 # `source` and `desc` identify the annotation; see the neuromapr package for
 # the available combinations. Continuous brain maps are discretised into
-# `n_bins` quantile bins, each becoming a plottable region.
+# quantile bins, each becoming a plottable region; `breaks` takes a bin
+# count, the bin edges, or a function returning them.
 
 # ATLASNAME <- create_cortical_from_neuromaps(
 #   source = "ATLASNAME",
 #   desc = "TODO-descriptor",
 #   space = "fsaverage",
 #   density = "10k",
-#   n_bins = 10,
+#   breaks = 10,
 #   atlas_name = "ATLASNAME",
 #   output_dir = here::here("data-raw"),
 #   verbose = TRUE
@@ -178,26 +179,35 @@ progressr::handlers(global = TRUE)
 # The pipelines return raw, unsmoothed polygons. Tidying them is a separate
 # post-processing step in two parts: atlas_simplify() drops vertices and
 # atlas_smooth() rounds off what is left, so you can tune either without
-# re-running the pipeline. `exclude = "cortex_"` keeps the brain outline
-# crisp.
+# re-running the pipeline.
+# `exclude = context_pattern` keeps the backdrop behind the structures crisp.
+# Pass context_pattern without calling it: each atlas type spells its backdrop
+# differently, and a literal pattern that matches nothing is simplified away
+# silently.
+# atlas_polish() does both steps in one call, in the order they belong in.
 
 # ATLASNAME <- ATLASNAME |>
-#   atlas_simplify(keep = 0.2, exclude = "cortex_") |>
-#   atlas_smooth(exclude = "cortex_")
+#   atlas_simplify(keep = 0.2, exclude = context_pattern) |>
+#   atlas_smooth(exclude = context_pattern)
+#
+# ATLASNAME <- atlas_polish(ATLASNAME, keep = 0.2, exclude = context_pattern)
 
 # =============================================================================
 # CLEAN UP REGION NAMES (optional)
 # =============================================================================
 
-# ATLASNAME$core <- ATLASNAME$core |>
-#   mutate(
-#     region = gsub("_L$|_R$|_lh$|_rh$", "", region),
-#     region = if_else(
-#       grepl("unknown|wall|\\?|corpus.callosum", region, ignore.case = TRUE),
-#       NA_character_,
-#       region
+# ATLASNAME <- set_atlas_core(
+#   ATLASNAME,
+#   atlas_core(ATLASNAME) |>
+#     mutate(
+#       region = gsub("_L$|_R$|_lh$|_rh$", "", region),
+#       region = if_else(
+#         grepl("unknown|wall|\\?|corpus.callosum", region, ignore.case = TRUE),
+#         NA_character_,
+#         region
+#       )
 #     )
-#   )
+# )
 
 # =============================================================================
 # VERIFY
@@ -207,7 +217,7 @@ progressr::handlers(global = TRUE)
 # plot(ATLASNAME)
 #
 # if (interactive()) {
-#   ggseg3d::ggseg3d(atlas = ATLASNAME, hemisphere = "left")
+#   ggseg3d::ggseg3d(atlas = ATLASNAME)
 # }
 
 # =============================================================================
