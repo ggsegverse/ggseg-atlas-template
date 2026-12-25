@@ -145,4 +145,11 @@ jobs:
           compare .Rbuildignore dot-Rbuildignore
           compare .gitignore dot-gitignore
           compare .lintr dot-lintr
+          # The atlas CI callers are shipped here as well, so a repo created
+          # with "Use this template" has CI before setup_atlas_repo() runs.
+          # ggseg.extra::use_atlas_github_actions() is their source of truth.
+          base="https://raw.githubusercontent.com/ggsegverse/ggseg.extra/main/inst/templates/workflows"
+          for w in R-CMD-check code-quality pkgdown render-readme update-codemeta; do
+            compare .github/workflows/$w.yaml $w.yaml
+          done
           exit $status
