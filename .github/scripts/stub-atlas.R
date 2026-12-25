@@ -27,7 +27,7 @@ geometry <- list(
 
 polygons <- data.frame(
   label = c("lh_demo", "rh_demo"),
-  hemi = c("lh", "rh"),
+  hemi = c("left", "right"),
   region = "demo"
 )
 polygons$geometry <- geometry
@@ -37,7 +37,7 @@ atlas <- ggseg.formats::ggseg_atlas(
   atlas = atlas_name,
   type = "cortical",
   core = data.frame(
-    hemi = c("lh", "rh"),
+    hemi = c("left", "right"),
     region = "demo",
     label = c("lh_demo", "rh_demo")
   ),
