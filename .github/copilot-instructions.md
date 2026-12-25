@@ -45,3 +45,10 @@ workflow you skipped earlier.
 - Tests use describe/it BDD style with vdiffr for visual regression
 - NEWS.md only tracks user-facing changes (not CI/pkgdown changes)
 - URLs point to `ggsegverse` GitHub org
+- `core$hemi` is a **closed vocabulary**: `"left"`, `"right"`, `"midline"`, or
+  `NA` where a side does not apply. `ggseg_atlas()` aborts on anything else.
+  Store canonical values in the atlas — do not rely on ggseg.formats'
+  legacy alias table (`"mid"`, `"middle"`, `"vermis"`, `"lh"`, `"rh"`) to
+  rescue a non-canonical spelling. That table exists for atlases published
+  before the vocabulary closed, not for new ones. A finer distinction than
+  side belongs in a column of its own.
