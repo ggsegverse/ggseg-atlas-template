@@ -1,7 +1,6 @@
 # Quick instructions for AI coding agents working on {REPO}
 
-This is a ggseg 2.0 atlas package providing brain atlas data for the ggseg
-ecosystem. It is a data-only package with no custom functions.
+This is an atlas package providing brain atlas data for the ggsegverse. It is a data-only package with no custom functions.
 
 ## Architecture
 
