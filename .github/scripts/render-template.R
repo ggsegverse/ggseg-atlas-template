@@ -16,6 +16,7 @@ files <- files[!grepl(skip, files)]
 
 tokens <- c(
   ATLASNAME = atlas_name,
+  ATLASTITLE = tools::toTitleCase(atlas_name),
   PKGNAME = repo_name,
   YEARNUM = format(Sys.Date(), "%Y")
 )
