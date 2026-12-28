@@ -48,6 +48,7 @@ The package carries thin callers of the shared workflows in
 | `pkgdown` | the documentation site |
 | `render-readme` | `README.qmd` to `README.md` |
 | `update-codemeta` | `codemeta.json` |
+| `export-python-atlas` | the atlases as parquet for [ggsegpy](https://github.com/ggsegverse/ggsegpy), attached to each release |
 
 The callers are also what `ggseg.extra::use_atlas_github_actions()` writes,
 so an existing package can adopt or refresh them with that function. They
